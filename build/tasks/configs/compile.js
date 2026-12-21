@@ -18,7 +18,6 @@ module.exports = {
 				"clean:release_osx64"
 			],
 			after: [
-				"shell:packagejson_osx64",
 				"shell:permissions_osx64"
 			]
 		},
