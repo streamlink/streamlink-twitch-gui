@@ -1,6 +1,4 @@
 module.exports = function( grunt ) {
-	const NwBuilder = require( "nw-builder" );
-
 	function taskNwjs() {
 		const done = this.async();
 		const options = this.options();
@@ -9,13 +7,8 @@ module.exports = function( grunt ) {
 			options.flavor = "sdk";
 		}
 
-		const nw = new NwBuilder( options );
-
-		nw.on( "log", grunt.log.debug );
-		nw.on( "stdout", grunt.log.debug );
-		nw.on( "stderr", grunt.log.debug );
-
-		nw.build()
+		import( "nw-builder" )
+			.then( ({ default: nwbuild }) => nwbuild({ ...options, mode: "build" }) )
 			.then( () => {
 				grunt.log.ok( "NW.js application created." );
 				done();

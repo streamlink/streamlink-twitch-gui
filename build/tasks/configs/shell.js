@@ -18,21 +18,6 @@ module.exports = {
 		].join( " && " )
 	},
 
-	// delete "product_string" field from package.json on macOS
-	// https://github.com/nwjs/nw.js/issues/7253
-	packagejson_osx64: {
-		cwd: [
-			"<%= dir.releases %>",
-			"<%= package.name %>",
-			"osx64",
-			"<%= package.name %>.app",
-			"Contents",
-			"Resources",
-			"app.nw"
-		].join( "/" ),
-		command: "str=\"$(jq 'del(.product_string)' package.json)\" && echo \"$str\" > package.json"
-	},
-
 	archive_win32: {
 		command: [
 			"bash '<%= dir.resources %>/archive/zip.sh'",

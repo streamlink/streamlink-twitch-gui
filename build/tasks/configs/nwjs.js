@@ -1,79 +1,61 @@
-const files = [
-	"<%= dir.tmp_prod %>/**"
-];
-const ignoreBinWin32 = "!<%= dir.tmp_prod %>/bin/win32/**";
-const ignoreBinWin64 = "!<%= dir.tmp_prod %>/bin/win64/**";
+const platforms = require( "../common/platforms" );
+const year = new Date().getFullYear();
 
 
 module.exports = {
 	options: {
-		files,
-		buildDir: "<%= dir.releases %>",
 		cacheDir: "<%= dir.cache %>",
+		srcDir  : "<%= dir.tmp_prod %>",
 		flavor  : "normal",
-		zip     : false,
-		winIco  : "<%= dir.resources %>/icons/icon-16-32-48-256.ico",
-		macIcns : "<%= dir.resources %>/icons/icon-1024.icns",
-		macPlist: {
-			CFBundleIdentifier : "<%= main['app-identifier'] %>",
-			CFBundleName       : "<%= main['display-name'] %>",
-			CFBundleDisplayName: "<%= main['display-name'] %>"
-		}
+		glob    : false,
+		zip     : false
 	},
 
 	win32: {
-		options: {
-			platforms: [ "win32" ],
+		options: Object.assign( {}, platforms.getNwBuildTarget( "win32" ), {
 			version: "0.83.0",
-			files: [
-				...files,
-				ignoreBinWin64
-			]
-		}
+			outDir : "<%= dir.releases %>/<%= package.name %>/win32",
+			app: {
+				icon: "<%= dir.resources %>/icons/icon-16-32-48-256.ico"
+			}
+		})
 	},
 	win64: {
-		options: {
-			platforms: [ "win64" ],
+		options: Object.assign( {}, platforms.getNwBuildTarget( "win64" ), {
 			version: "0.83.0",
-			files: [
-				...files,
-				ignoreBinWin32
-			]
-		}
+			outDir : "<%= dir.releases %>/<%= package.name %>/win64",
+			app: {
+				icon: "<%= dir.resources %>/icons/icon-16-32-48-256.ico"
+			}
+		})
 	},
 
 	osx64: {
-		options: {
-			platforms: [ "osx64" ],
+		options: Object.assign( {}, platforms.getNwBuildTarget( "osx64" ), {
 			version: "0.83.0",
-			files: [
-				...files,
-				ignoreBinWin32,
-				ignoreBinWin64
-			]
-		}
+			outDir : "<%= dir.releases %>/<%= package.name %>/osx64",
+			app: {
+				icon               : "<%= dir.resources %>/icons/icon-1024.icns",
+				CFBundleIdentifier : "<%= main['app-identifier'] %>",
+				CFBundleName       : "<%= main['display-name'] %>",
+				CFBundleDisplayName: "<%= main['display-name'] %>",
+				LSApplicationCategoryType: "public.app-category.entertainment",
+				LSFileQuarantineEnabled: false,
+				NSHumanReadableCopyright: `Copyright ${year} <%= package.author %> (<%= package.license %>)`,
+			}
+		})
 	},
 
 	linux32: {
-		options: {
-			platforms: [ "linux32" ],
+		options: Object.assign( {}, platforms.getNwBuildTarget( "linux32" ), {
 			version: "0.83.0",
-			files: [
-				...files,
-				ignoreBinWin32,
-				ignoreBinWin64
-			]
-		}
+			outDir : "<%= dir.releases %>/<%= package.name %>/linux32"
+		})
 	},
 	linux64: {
-		options: {
-			platforms: [ "linux64" ],
+		options: Object.assign( {}, platforms.getNwBuildTarget( "linux64" ), {
 			version: "0.83.0",
-			files: [
-				...files,
-				ignoreBinWin32,
-				ignoreBinWin64
-			]
-		}
+			outDir : "<%= dir.releases %>/<%= package.name %>/linux64"
+		})
 	}
 };
