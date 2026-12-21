@@ -4,13 +4,17 @@ module.exports = {
 			before: [
 				"clean:release_win32"
 			],
-			after: []
+			after: [
+				"clean:release_assets_win32",
+			]
 		},
 		win64: {
 			before: [
 				"clean:release_win64"
 			],
-			after: []
+			after: [
+				"clean:release_assets_win64",
+			]
 		},
 
 		osx64: {
@@ -18,6 +22,7 @@ module.exports = {
 				"clean:release_osx64"
 			],
 			after: [
+				"clean:release_assets_osx64",
 				"shell:permissions_osx64"
 			]
 		},
@@ -27,6 +32,7 @@ module.exports = {
 				"clean:release_linux32"
 			],
 			after: [
+				"clean:release_assets_linux32",
 				"copy:scripts_linux32",
 				"copy:icons_linux32",
 				"copy:assets_linux32",
@@ -38,6 +44,7 @@ module.exports = {
 				"clean:release_linux64"
 			],
 			after: [
+				"clean:release_assets_linux64",
 				"copy:scripts_linux64",
 				"copy:icons_linux64",
 				"copy:assets_linux64",
