@@ -13,7 +13,7 @@ module.exports = {
 
 	win32: {
 		options: Object.assign( {}, platforms.getNwBuildTarget( "win32" ), {
-			version: "0.83.0",
+			version: "0.123.0",
 			outDir : "<%= dir.releases %>/<%= package.name %>/win32",
 			app: {
 				icon: "<%= dir.resources %>/icons/icon-16-32-48-256.ico"
@@ -22,7 +22,7 @@ module.exports = {
 	},
 	win64: {
 		options: Object.assign( {}, platforms.getNwBuildTarget( "win64" ), {
-			version: "0.83.0",
+			version: "0.123.0",
 			outDir : "<%= dir.releases %>/<%= package.name %>/win64",
 			app: {
 				icon: "<%= dir.resources %>/icons/icon-16-32-48-256.ico"
@@ -32,7 +32,7 @@ module.exports = {
 
 	osx64: {
 		options: Object.assign( {}, platforms.getNwBuildTarget( "osx64" ), {
-			version: "0.83.0",
+			version: "0.123.0",
 			outDir : "<%= dir.releases %>/<%= package.name %>/osx64",
 			app: {
 				icon               : "<%= dir.resources %>/icons/icon-1024.icns",
@@ -48,13 +48,13 @@ module.exports = {
 
 	linux32: {
 		options: Object.assign( {}, platforms.getNwBuildTarget( "linux32" ), {
-			version: "0.83.0",
+			version: "0.123.0",
 			outDir : "<%= dir.releases %>/<%= package.name %>/linux32"
 		})
 	},
 	linux64: {
 		options: Object.assign( {}, platforms.getNwBuildTarget( "linux64" ), {
-			version: "0.83.0",
+			version: "0.123.0",
 			outDir : "<%= dir.releases %>/<%= package.name %>/linux64"
 		})
 	}
