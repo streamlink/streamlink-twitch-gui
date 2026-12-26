@@ -9,10 +9,6 @@ const nwBuildPlatforms = {
 
 module.exports = {
 	platforms: {
-		win32: {
-			platform: "win32",
-			arch    : "ia32"
-		},
 		win64: {
 			platform: "win32",
 			arch    : "x64"
@@ -23,10 +19,6 @@ module.exports = {
 			arch    : "x64"
 		},
 
-		linux32: {
-			platform: "linux",
-			arch    : "ia32"
-		},
 		linux64: {
 			platform: "linux",
 			arch    : "x64"

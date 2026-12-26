@@ -1,13 +1,5 @@
 module.exports = {
 	options: {
-		win32: {
-			before: [
-				"clean:release_win32"
-			],
-			after: [
-				"clean:release_assets_win32",
-			]
-		},
 		win64: {
 			before: [
 				"clean:release_win64"
@@ -27,18 +19,6 @@ module.exports = {
 			]
 		},
 
-		linux32: {
-			before: [
-				"clean:release_linux32"
-			],
-			after: [
-				"clean:release_assets_linux32",
-				"copy:scripts_linux32",
-				"copy:icons_linux32",
-				"copy:assets_linux32",
-				"shell:permissions_linux32"
-			]
-		},
 		linux64: {
 			before: [
 				"clean:release_linux64"

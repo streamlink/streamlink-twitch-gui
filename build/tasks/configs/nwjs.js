@@ -11,15 +11,6 @@ module.exports = {
 		zip     : false
 	},
 
-	win32: {
-		options: Object.assign( {}, platforms.getNwBuildTarget( "win32" ), {
-			version: "0.123.0",
-			outDir : "<%= dir.releases %>/<%= package.name %>/win32",
-			app: {
-				icon: "<%= dir.resources %>/icons/icon-16-32-48-256.ico"
-			}
-		})
-	},
 	win64: {
 		options: Object.assign( {}, platforms.getNwBuildTarget( "win64" ), {
 			version: "0.123.0",
@@ -46,12 +37,6 @@ module.exports = {
 		})
 	},
 
-	linux32: {
-		options: Object.assign( {}, platforms.getNwBuildTarget( "linux32" ), {
-			version: "0.123.0",
-			outDir : "<%= dir.releases %>/<%= package.name %>/linux32"
-		})
-	},
 	linux64: {
 		options: Object.assign( {}, platforms.getNwBuildTarget( "linux64" ), {
 			version: "0.123.0",

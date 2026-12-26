@@ -5,11 +5,6 @@
 // The compress config file will be kept for holding input, prefix and output values
 // that get referenced by various other tasks and configs.
 module.exports = {
-	win32: {
-		input: "<%= dir.releases %>/<%= package.name %>/win32",
-		prefix: "<%= package.name %>",
-		output: "<%= dir.dist %>/<%= package.name %>-<%= version %>-win32.zip"
-	},
 	win64: {
 		input: "<%= dir.releases %>/<%= package.name %>/win64",
 		prefix: "<%= package.name %>",
@@ -19,11 +14,6 @@ module.exports = {
 		input: "<%= dir.releases %>/<%= package.name %>/osx64/<%= package.name %>.app",
 		prefix: "<%= main['display-name'] %>.app",
 		output: "<%= dir.dist %>/<%= package.name %>-<%= version %>-macOS.tar.gz"
-	},
-	linux32: {
-		input: "<%= dir.releases %>/<%= package.name %>/linux32",
-		prefix: "<%= package.name %>",
-		output: "<%= dir.dist %>/<%= package.name %>-<%= version %>-linux32.tar.gz"
 	},
 	linux64: {
 		input: "<%= dir.releases %>/<%= package.name %>/linux64",

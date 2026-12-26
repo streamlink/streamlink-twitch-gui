@@ -21,30 +21,6 @@ function getInstallerFiles( config ) {
 
 
 module.exports = {
-	installer_win32: {
-		options: {
-			data: {
-				dirroot    : "<%= dir.root %>",
-				dirinput   : "<%= dir.releases %>/<%= package.name %>/win32",
-				files      : "<%= grunt.config( 'template.installer_win32.getFiles' )( grunt ) %>",
-				diroutput  : "<%= dir.dist %>",
-				filename   : "<%= package.name %>-<%= version %>-win32-installer.exe",
-				name       : "<%= package.name %>",
-				displayname: "<%= main['display-name'] %>",
-				version    : "<%= version %>",
-				pkgversion : "<%= package.version %>",
-				author     : "<%= package.author %>",
-				homepage   : "<%= package.homepage %>",
-				releaseurl : "<%= package.homepage %>/releases/v<%= package.version %>",
-				arch       : "win32"
-			}
-		},
-		getFiles: getInstallerFiles( "installer_win32" ),
-		files: {
-			"<%= dir.tmp_installer %>/win32installer/installer.nsi":
-				"<%= dir.resources %>/installer/installer.nsi"
-		}
-	},
 	installer_win64: {
 		options: {
 			data: {
