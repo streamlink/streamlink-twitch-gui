@@ -1,0 +1,43 @@
+ar: Árabe
+asl: Língua gestual americana
+bg: Búlgaro
+ca: Catalão
+cs: Checo
+da: Dinamarquês
+de: Alemão
+el: Grego
+en: Inglês
+en-gb: Inglês britânico
+en-us: Inglês americano
+es: Espanhol
+es-mx: Espanhol mexicano
+fi: Finlandês
+fr: Francês
+hi: Hindi
+hu: Húngaro
+# special uppercase language code
+ID: Indonésio
+it: Italiano
+ja: Japonês
+ko: Coreano
+ms: Malaio
+nl: Neerlandês
+no: Norueguês
+other: "\"Outro\""
+pl: Polaco
+pt: Português
+pt-br: Português do Brasil
+pt-pt: Português europeu
+ro: Romeno
+ru: Russo
+sk: Eslovaco
+sv: Sueco
+tl: Tagalo
+th: Tailandês
+tr: Turco
+uk: Ucraniano
+vi: Vietnamita
+zh: Chinês
+zh-cn: Chinês simplificado
+zh-hk: Cantonês
+zh-tw: Chinês tradicional

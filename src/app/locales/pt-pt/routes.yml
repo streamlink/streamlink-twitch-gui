@@ -1,0 +1,154 @@
+error:
+    header: Erro
+    text: Ocorreu um erro ao tentar mostrar esta página.
+about:
+    about:
+        header: Acerca
+        homepage: Página inicial
+        author: Autor
+        version: Versão
+        nwjs: NW.js
+        platform: Plataforma
+        arch: Arquitetura
+        built: Compilado
+        help: Ajuda
+        wiki: Wiki
+        bugs: Erros
+        issue-tracker: Registo de problemas
+        support: Suporte
+        gitter: Gitter
+        changelog: Registo de alterações
+        contributors: Contribuidores
+    donation:
+        header: Apoiar e doar
+        text: Se achas que esta aplicação é útil, considera apoiar o seu criador com um donativo.<br>Muito obrigado!
+    translations:
+        header: Traduções
+    dependencies:
+        header: Aplicações de terceiros
+games:
+    header: Jogos em destaque
+    empty: A lista de jogos em destaque está vazia.
+game:
+    empty: A lista de transmissões deste jogo está vazia.
+streams:
+    header: Transmissões em destaque
+    empty: A lista de transmissões em destaque está vazia.
+channel:
+    menu:
+        details: Detalhes
+        teams: Equipas
+        settings: Definições
+    offline: está offline neste momento
+    no-status: Sem descrição do canal
+    details:
+        header: Estatísticas do canal
+        name:
+            title: Nome
+        created-at:
+            title: Criado
+            format: "{created_at, date, long}"
+        language:
+            title: Idioma
+        content:
+            title: Conteúdo
+            mature: Impróprio para crianças
+            ffa: Sem restrições de idade
+        delay:
+            title: Atraso
+            data: |
+                {count, plural,
+                    =0 {Sem atraso adicional}
+                    one {Um segundo}
+                    other {# segundos}
+                }
+        vodcast:
+            title: Vodcast
+            data: A transmissão é um Vodcast
+    teams:
+        empty: A lista de equipas está vazia.
+    settings:
+        stream:
+            header: Transmissão
+            quality:
+                title: Qualidade
+                description: Define uma qualidade de transmissão específica para o canal.
+            low-latency:
+                title: Transmissão com baixa latência
+                description: Substitui as definições gerais de transmissão com baixa latência.
+                checkbox: Ativar a transmissão com baixa latência
+            chat:
+                title: Chat
+                description: Abrir o chat automaticamente.
+                checkbox: Abrir o chat quando a transmissão começar
+        notifications:
+            header: Notificações no ambiente de trabalho
+            enabled:
+                title: Notificações
+                description: Quando o canal começa a transmitir.
+                notes: É preciso seguir o canal.
+                checkbox: Ativar as notificações no ambiente de trabalho
+team:
+    header:
+        members: "Membros da equipa: {num}"
+        created-at: "Data de criação: {created_at, date, full}"
+        updated-at: "Última alteração: {updated_at, date, full}"
+    menu:
+        live: Membros em direto
+        all: Todos os membros
+        info: Informações da equipa
+    live:
+        empty: A lista de membros da equipa em direto está vazia.
+    all:
+        empty: A lista de todos os membros da equipa está vazia.
+    info:
+        header: Informações
+user:
+    index:
+        logged-in: "Sessão iniciada como {name}"
+        since: "desde {since, date, full}"
+        sign-out: Terminar sessão
+        token:
+            title: O teu token de acesso
+            show: Mostrar o token de acesso
+            copy: Copiar para a área de transferência
+            hint:
+                first: "Esta chave dá acesso à tua conta Twitch.tv com estas permissões:"
+                second: Inicia sessão novamente com a tua palavra-passe para a invalidar.
+    auth:
+        abort: Cancelar
+        sign-in: Iniciar sessão
+        token:
+            show-form: Usar um token de acesso
+            placeholder: Introduz o token de acesso
+            hint:
+                first: Inicia sessão na tua conta Twitch.tv com um token de acesso.
+                second: "Confirma que tem as seguintes permissões:"
+        fail: A autenticação falhou. Tenta novamente.
+    followedStreams:
+        header: Transmissões seguidas
+        empty:
+            text: A lista de transmissões seguidas está vazia.
+            streams: Ver transmissões populares
+    followedChannels:
+        header: Canais seguidos
+        empty: A lista de canais seguidos está vazia.
+search:
+    header:
+        all: Todos os resultados da pesquisa
+        games: "Resultados da pesquisa de jogos: "
+        channels: "Resultados da pesquisa de transmissões: "
+    subheader:
+        games: Jogos
+        channels: Canais
+    empty: A tua pesquisa não deu resultados...
+watching:
+    header: Estás a ver
+    buttons:
+        open: Abrir a janela
+        close: Fechar a transmissão
+    empty:
+        header: Todas as transmissões foram fechadas
+        next: O que queres fazer a seguir?
+        streams: Ver transmissões populares
+        followed: Ver as transmissões que segues

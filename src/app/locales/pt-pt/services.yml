@@ -1,0 +1,13 @@
+notification:
+    dispatch:
+        single: "{name} está agora em direto"
+        group: Agora em direto
+    status:
+        disabled: As notificações no ambiente de trabalho estão desativadas
+        enabled: As notificações no ambiente de trabalho estão ativadas
+        error: As notificações no ambiente de trabalho estão indisponíveis
+        paused: As notificações no ambiente de trabalho estão em pausa
+    tray:
+        pause:
+            label: Pausar as notificações
+            tooltip: Ativar ou desativar rapidamente as notificações no ambiente de trabalho
