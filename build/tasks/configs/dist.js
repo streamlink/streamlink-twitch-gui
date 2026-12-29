@@ -20,6 +20,11 @@ module.exports = {
 			tasks: [ "shell:archive_linux64" ],
 			checksum: "<%= compress.linux64.output %>"
 		},
+		archive_linuxarm64: {
+			platform: "linuxarm64",
+			tasks: [ "shell:archive_linuxarm64" ],
+			checksum: "<%= compress.linuxarm64.output %>"
+		},
 
 		installer_win64: {
 			platform: "win64",
@@ -35,6 +40,11 @@ module.exports = {
 			platform: "linux64",
 			tasks: [ "shell:appimage_linux64" ],
 			checksum: "<%= appimage.linux64.output %>"
+		},
+		appimage_linuxarm64: {
+			platform: "linuxarm64",
+			tasks: [ "shell:appimage_linuxarm64" ],
+			checksum: "<%= appimage.linuxarm64.output %>"
 		}
 	}
 };

@@ -47,6 +47,7 @@ module.exports = {
 	release_osx64: [ "<%= dir.releases %>/<%= package.name %>/osx64/**" ],
 	release_osxarm64: [ "<%= dir.releases %>/<%= package.name %>/osxarm64/**" ],
 	release_linux64: [ "<%= dir.releases %>/<%= package.name %>/linux64/**" ],
+	release_linuxarm64: [ "<%= dir.releases %>/<%= package.name %>/linuxarm64/**" ],
 
 	release_assets_win64: [
 		"<%= dir.releases %>/<%= package.name %>/win64/package.nw/bin/*",
@@ -63,6 +64,10 @@ module.exports = {
 	release_assets_linux64: [
 		"<%= dir.releases %>/<%= package.name %>/linux64/package.nw/bin/*",
 		"!<%= dir.releases %>/<%= package.name %>/linux64/package.nw/bin/linux64",
+	],
+	release_assets_linuxarm64: [
+		"<%= dir.releases %>/<%= package.name %>/linuxarm64/package.nw/bin/*",
+		"!<%= dir.releases %>/<%= package.name %>/linuxarm64/package.nw/bin/linuxarm64",
 	],
 
 	installer_win64: [ "<%= dir.tmp_installer %>/win64installer/**" ]

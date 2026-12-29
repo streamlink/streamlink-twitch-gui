@@ -39,6 +39,18 @@ module.exports = {
 				"copy:assets_linux64",
 				"shell:permissions_linux64"
 			]
+		},
+		linuxarm64: {
+			before: [
+				"clean:release_linuxarm64"
+			],
+			after: [
+				"clean:release_assets_linuxarm64",
+				"copy:scripts_linuxarm64",
+				"copy:icons_linuxarm64",
+				"copy:assets_linuxarm64",
+				"shell:permissions_linuxarm64"
+			]
 		}
 	}
 };

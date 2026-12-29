@@ -23,6 +23,11 @@ module.exports = {
 	linux64: {
 		input: "<%= dir.releases %>/<%= package.name %>/linux64",
 		prefix: "<%= package.name %>",
-		output: "<%= dir.dist %>/<%= package.name %>-<%= version %>-linux64.tar.gz"
+		output: "<%= dir.dist %>/<%= package.name %>-<%= version %>-linux-x86_64.tar.gz"
+	},
+	linuxarm64: {
+		input: "<%= dir.releases %>/<%= package.name %>/linuxarm64",
+		prefix: "<%= package.name %>",
+		output: "<%= dir.dist %>/<%= package.name %>-<%= version %>-linux-aarch64.tar.gz"
 	}
 };

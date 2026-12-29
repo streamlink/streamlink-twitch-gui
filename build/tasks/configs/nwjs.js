@@ -57,5 +57,11 @@ module.exports = {
 			version: "0.123.0",
 			outDir : "<%= dir.releases %>/<%= package.name %>/linux64"
 		})
+	},
+	linuxarm64: {
+		options: Object.assign( {}, platforms.getNwBuildTarget( "linuxarm64" ), {
+			version: "0.123.0",
+			outDir : "<%= dir.releases %>/<%= package.name %>/linuxarm64"
+		})
 	}
 };
