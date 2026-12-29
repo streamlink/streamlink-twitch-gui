@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
+set -eu
 
 APP="streamlink-twitch-gui"
 
 DIR=$(readlink -f "${0}")
 HERE=$(dirname "${DIR}")
 
-TMP=$(mktemp --directory)
+TMP=$(mktemp --directory) && trap "rm -rf '${TMP}'" EXIT || exit 255
 DESKTOP="${TMP}/${APP}.desktop"
 
 cat << EOF > "${DESKTOP}"
@@ -25,6 +26,3 @@ xdg-desktop-menu install "${DESKTOP}"
 for SIZE in 16 32 48 64 128 256; do
 	xdg-icon-resource install --size "${SIZE}" "${HERE}/icons/icon-${SIZE}.png" "${APP}"
 done
-
-rm "${DESKTOP}"
-rmdir "${TMP}"

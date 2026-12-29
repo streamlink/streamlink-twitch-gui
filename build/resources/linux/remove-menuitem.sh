@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -eu
 
 APP="streamlink-twitch-gui"
 
