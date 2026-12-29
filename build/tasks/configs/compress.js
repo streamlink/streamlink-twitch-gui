@@ -8,7 +8,7 @@ module.exports = {
 	win64: {
 		input: "<%= dir.releases %>/<%= package.name %>/win64",
 		prefix: "<%= package.name %>",
-		output: "<%= dir.dist %>/<%= package.name %>-<%= version %>-win64.zip"
+		output: "<%= dir.dist %>/<%= package.name %>-<%= version %>-windows-x86_64.zip"
 	},
 	osx64: {
 		input: "<%= dir.releases %>/<%= package.name %>/osx64/<%= package.name %>.app",
