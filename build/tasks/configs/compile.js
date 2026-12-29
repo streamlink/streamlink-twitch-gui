@@ -18,6 +18,15 @@ module.exports = {
 				"shell:permissions_osx64"
 			]
 		},
+		osxarm64: {
+			before: [
+				"clean:release_osxarm64"
+			],
+			after: [
+				"clean:release_assets_osxarm64",
+				"shell:permissions_osxarm64"
+			]
+		},
 
 		linux64: {
 			before: [

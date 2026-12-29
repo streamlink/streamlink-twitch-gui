@@ -13,7 +13,12 @@ module.exports = {
 	osx64: {
 		input: "<%= dir.releases %>/<%= package.name %>/osx64/<%= package.name %>.app",
 		prefix: "<%= main['display-name'] %>.app",
-		output: "<%= dir.dist %>/<%= package.name %>-<%= version %>-macOS.tar.gz"
+		output: "<%= dir.dist %>/<%= package.name %>-<%= version %>-macOS-x86_64.tar.gz"
+	},
+	osxarm64: {
+		input: "<%= dir.releases %>/<%= package.name %>/osxarm64/<%= package.name %>.app",
+		prefix: "<%= main['display-name'] %>.app",
+		output: "<%= dir.dist %>/<%= package.name %>-<%= version %>-macOS-arm64.tar.gz"
 	},
 	linux64: {
 		input: "<%= dir.releases %>/<%= package.name %>/linux64",

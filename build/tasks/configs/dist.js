@@ -10,6 +10,11 @@ module.exports = {
 			tasks: [ "shell:archive_osx64" ],
 			checksum: "<%= compress.osx64.output %>"
 		},
+		archive_osxarm64: {
+			platform: "osxarm64",
+			tasks: [ "shell:archive_osxarm64" ],
+			checksum: "<%= compress.osxarm64.output %>"
+		},
 		archive_linux64: {
 			platform: "linux64",
 			tasks: [ "shell:archive_linux64" ],

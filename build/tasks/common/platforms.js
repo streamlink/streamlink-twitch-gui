@@ -18,6 +18,10 @@ module.exports = {
 			platform: "darwin",
 			arch    : "x64"
 		},
+		osxarm64: {
+			platform: "darwin",
+			arch    : "arm64"
+		},
 
 		linux64: {
 			platform: "linux",

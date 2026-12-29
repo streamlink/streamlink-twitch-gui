@@ -45,6 +45,7 @@ module.exports = {
 	],
 	release_win64: [ "<%= dir.releases %>/<%= package.name %>/win64/**" ],
 	release_osx64: [ "<%= dir.releases %>/<%= package.name %>/osx64/**" ],
+	release_osxarm64: [ "<%= dir.releases %>/<%= package.name %>/osxarm64/**" ],
 	release_linux64: [ "<%= dir.releases %>/<%= package.name %>/linux64/**" ],
 
 	release_assets_win64: [
@@ -54,6 +55,10 @@ module.exports = {
 	release_assets_osx64: [
 		"<%= dir.releases %>/<%= package.name %>/osx64/<%= package.name %>.app/Contents/Resources/app.nw/bin/*",
 		"!<%= dir.releases %>/<%= package.name %>/osx64/<%= package.name %>.app/Contents/Resources/app.nw/bin/osx64",
+	],
+	release_assets_osxarm64: [
+		"<%= dir.releases %>/<%= package.name %>/osxarm64/<%= package.name %>.app/Contents/Resources/app.nw/bin/*",
+		"!<%= dir.releases %>/<%= package.name %>/osxarm64/<%= package.name %>.app/Contents/Resources/app.nw/bin/osxarm64",
 	],
 	release_assets_linux64: [
 		"<%= dir.releases %>/<%= package.name %>/linux64/package.nw/bin/*",
