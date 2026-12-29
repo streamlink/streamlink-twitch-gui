@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-set -e
-set -o pipefail
+set -euo pipefail
 
 
 input="$(realpath "${1}")"
@@ -8,7 +7,7 @@ output="$(realpath "${2}")"
 prefix="${3}"
 mtime="${4:-now}"
 # let SOURCE_DATE_EPOCH override $4 if it is set
-[ "${SOURCE_DATE_EPOCH}" ] && mtime="@${SOURCE_DATE_EPOCH}"
+[ "${SOURCE_DATE_EPOCH:-}" ] && mtime="@${SOURCE_DATE_EPOCH}"
 
 # ----
 
