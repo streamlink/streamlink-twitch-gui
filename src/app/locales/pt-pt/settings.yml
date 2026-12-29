@@ -1,0 +1,587 @@
+menu:
+    header: Definições
+    main: Principal
+    gui: Interface
+    streaming: Transmissão
+    player: Leitor
+    streams: Transmissões
+    chat: Chat
+    languages: Idiomas
+    hotkeys: Atalhos
+    notifications: Notificações
+    channels: Canais
+main:
+    language:
+        title: Idioma
+        description: Seleciona o idioma da interface.
+        notes: Falas outro idioma? Ajuda a traduzir! Consulta a wiki para mais informações.
+        labels:
+            auto: "Sistema ({label})"
+    advanced:
+        title: Definições e funcionalidades
+        description: Ativa definições e funcionalidades ocultas.<br>Não se aplica só ao menu de definições.
+        checkbox: Ativar as definições e funcionalidades avançadas
+    homepage:
+        title: Página inicial
+        description: Menu a carregar primeiro ou ao clicar no logótipo.
+        text:
+            first: Vê a barra de menu no canto superior direito de cada página.
+            second: Clica no botão de início para a tornar a nova página inicial.
+    theme:
+        title: Tema
+        description: Seleciona um tema de cores para a interface.
+        notes-system: Tem de ser suportado pelo sistema operativo ou pelo ambiente de trabalho.
+    scrolling:
+        title: Deslocamento
+        description: Ativa ou desativa o deslocamento suave.
+        checkbox: Ativar o deslocamento suave
+    externalcommands:
+        title: Ações da linha de comandos
+        description: Ouvir sinais enviados por segundas instâncias da aplicação.
+        notes: Consulta a wiki para ver a lista de ações e parâmetros disponíveis.
+        checkbox: Permitir comandos externos
+gui:
+    integration:
+        title: Integração com o sistema
+        description: De onde aceder à interface.
+        values:
+            both: Ambas
+            taskbar: Barra de tarefas
+            tray: Área de notificação
+    minimize:
+        title: Minimizar a interface
+        description: Quando uma transmissão é aberta.
+        values:
+            noop: Não fazer nada
+            minimize: Minimizar
+            tray: Mover para a área de notificação
+    restore:
+        title: Restaurar a interface
+        description: Quando uma transmissão que estás a ver termina.
+        values:
+            noop: Não fazer nada
+            any: Quando qualquer transmissão terminar
+            all: Quando todas as transmissões terminarem
+    hidebuttons:
+        title: Ocultar os botões da janela
+        description: Oculta os botões de minimizar, maximizar e fechar.
+        checkbox: Ocultar os botões
+    minimizetotray:
+        title: Botão de minimizar
+        description: Comportamento ao clicar.
+        checkbox: Minimizar para a área de notificação
+    closetotray:
+        title: Comportamento ao fechar a janela
+        description: Manter a aplicação a correr e mostrá-la na área de notificação.
+        requires: Integração com a área de notificação.
+        checkbox: Ocultar a janela em vez de fechar
+    badgelabel:
+        title: Emblema da aplicação
+        description: No ícone da barra de tarefas/dock.
+        notes: Tem de ser suportado pelo sistema operativo ou pelo ambiente de trabalho.
+        requires: A integração com a barra de tarefas e as notificações no ambiente de trabalho têm de estar ativadas.
+        checkbox: Mostrar o número de favoritos em direto
+    focusrefresh:
+        title: Atualizar o conteúdo
+        description: Atualizar automaticamente quando a janela da aplicação volta a estar em foco.
+        values:
+            none: Não atualizar
+            one: Passado um minuto
+            two: Passados dois minutos
+            five: Passados cinco minutos
+streaming:
+    provider:
+        title: Fornecedor de streaming
+        description: Escolhe um fornecedor de streaming e define a localização personalizada dos executáveis.
+        notes: É preciso definir um caminho explícito se o ficheiro não for encontrado na variável de ambiente $PATH do sistema nem na lista de caminhos alternativos da interface.
+        executable:
+            streamlink: Executável do Streamlink
+            streamlink-python: Executável do Python
+        python-script:
+            streamlink-python: Script Python do Streamlink
+        parameters:
+            title: Parâmetros personalizados
+            placeholder: Adicionar parâmetros personalizados
+    webbrowser:
+        title: API do navegador do Streamlink
+        description: Necessária para calcular um token client-integrity válido, que pode ser preciso para obter um token de acesso à transmissão, dependendo das restrições atuais da Twitch.
+        notes: |
+            Só é possível calcular um token client-integrity para ver transmissões com um navegador.
+            O navegador corre isolado e não tem acesso a nenhuns dados do utilizador.
+        checkbox: Permitir que o Streamlink abra o navegador antes de ver transmissões
+        details: Só é preciso abrir o navegador e calcular o token client-integrity quando a Twitch o exige. Nesse caso, o Streamlink guarda o token em cache até expirar.
+        documentation: Consulta a documentação do plugin da Twitch do Streamlink para mais detalhes.
+    webbrowser_executable:
+        title: Executável do navegador
+        description: O Streamlink só suporta navegadores baseados em Chromium. Deixa em branco para escolher o executável predefinido.
+        placeholder: Caminho para o executável do navegador baseado em Chromium
+    webbrowser_headless:
+        title: Modo headless
+        description: Executar o navegador de forma invisível, em modo headless.
+        checkbox: Ativar o modo headless
+    playerinput:
+        title: Entrada do leitor
+        description: Define o método usado para enviar os dados da transmissão para o leitor.
+        notes: Consulta a wiki para informações detalhadas sobre esta opção. São definidos parâmetros diferentes consoante a seleção. O leitor tem de suportar o método selecionado.
+        values:
+            stdin:
+                label: Entrada padrão
+                description: Escreve a transmissão no canal de entrada padrão do leitor.
+            fifo:
+                label: Pipe com nome
+                description: Escreve a transmissão num pipe com nome, a partir do qual o leitor lê.
+            http:
+                label: HTTP
+                description: Inicia um servidor HTTP local, a partir do qual o leitor lê.
+            passthrough:
+                label: HLS (passthrough)
+                description: Deixa o leitor transferir e colocar a transmissão em buffer por si próprio.
+    low-latency:
+        title: Transmissão com baixa latência
+        description: Reduz o atraso da transmissão nos canais que transmitem em modo de baixa latência.
+        notes: Atenção que ativar esta opção também define o valor de live-edge para 2 se for maior, o que pode causar buffering nas transmissões normais. Para conseguir a menor latência possível, é preciso ajustar também as definições de cache/buffering do próprio leitor.
+        checkbox: Ativar a transmissão com baixa latência
+    hls-live-edge:
+        title: HLS live edge
+        description: Baixar o valor reduz a latência da transmissão, mas também pode causar buffering. Dependendo da configuração do leitor, pode haver outra camada de buffering.
+    stream-segment-threads:
+        title: Threads dos segmentos da transmissão
+        description: Número de threads usadas para transferir e processar os segmentos da transmissão.
+    player-no-close:
+        title: Manter a janela do leitor
+        description: Depois de a transmissão terminar.
+        notes: O próprio leitor pode impedir que o {provider} o feche. Consulta também as definições do leitor.
+        checkbox: Não fechar o leitor
+    retry-open:
+        title: Tentativas de abertura
+        description: Número de tentativas de abrir a transmissão.
+    retry-streams:
+        title: Intervalo entre tentativas
+        description: Tempo em segundos entre cada tentativa.
+player:
+    preset:
+        title: Predefinição do leitor
+        description: Usar uma configuração de leitor predefinida.
+    executable:
+        default:
+            title: Leitor de vídeo
+            description: Se ficar em branco, é usado o leitor definido no ficheiro de configuração.
+            default-value: VLC (não configurado)
+            placeholder: Deixa em branco para usar o leitor predefinido
+        preset:
+            title: Executável do leitor
+            description: É preciso definir um caminho explícito se o ficheiro não for encontrado na variável de ambiente $PATH do sistema nem na lista de caminhos alternativos da interface.
+            placeholder: Deixa em branco para usar a localização predefinida
+    args:
+        default:
+            title: Parâmetros
+            description: Adicionar parâmetros específicos do leitor.
+        preset:
+            title: Parâmetros personalizados
+            description: Definir parâmetros personalizados adicionais do leitor.
+        placeholder: Adicionar parâmetros personalizados do leitor
+        substitutions:
+            channel: Nome do canal
+            status: Texto de estado do canal
+            game: Nome do jogo que está a ser jogado
+            delay: Atraso adicional da transmissão em segundos
+            created: Online desde
+            viewers: Número atual de espectadores
+    players:
+        default:
+            label: Sem predefinição
+        vlc:
+            label: VLC media player
+            attributes:
+                instance:
+                    title: Modo de instância única
+                    description: Ver várias transmissões em janelas de leitor diferentes.
+                    checkbox: Impedir o modo de instância única
+                close:
+                    title: Fechar o leitor
+                    description: Evita acumular janelas de leitor vazias.
+                    checkbox: Permitir que o leitor seja fechado
+                title:
+                    title: Título da janela do leitor
+                    description: Mostrar o nome do canal, o jogo que está a ser jogado e o título da transmissão.
+                    checkbox: Definir um título personalizado
+                minimal:
+                    title: Esquema
+                    description: Ocultar os controlos do leitor. Também pode ser alternado com CTRL+H.
+                    checkbox: Esquema mínimo do leitor
+        mpv:
+            label: MPV
+            attributes:
+                close:
+                    title: Fechar o leitor
+                    description: Evita acumular janelas de leitor vazias.
+                    checkbox: Permitir que o leitor seja fechado
+                title:
+                    title: Título da janela do leitor
+                    description: Mostrar o nome do canal, o jogo que está a ser jogado e o título da transmissão.
+                    checkbox: Definir um título de janela personalizado
+                media-title:
+                    title: Título do conteúdo
+                    description: Mostrar o nome do canal, o jogo que está a ser jogado e o título da transmissão.
+                    checkbox: Definir um título de conteúdo personalizado
+                minimal:
+                    title: Esquema
+                    description: Não mostrar as decorações da janela do leitor.
+                    checkbox: Esquema mínimo do leitor
+                no-keepaspect-window:
+                    title: Proporção da janela
+                    description: Mostrar um fundo preto se o conteúdo não couber na janela do leitor.
+                    checkbox: Proporção da janela sem restrições
+                window:
+                    title: Forçar a janela
+                    description: Corrige possíveis problemas com transmissões só de áudio.
+                    checkbox: Mostrar sempre a janela do leitor
+                seeking:
+                    title: Procura
+                    description: Permite avançar/recuar na cache da transmissão.
+                    checkbox: Ativar a procura
+                no-cache:
+                    title: Sem cache do leitor
+                    description: Acelera a abertura da transmissão.
+                    checkbox: Não usar a cache adicional do leitor
+        mpc:
+            label: Media Player Classic - Home Cinema
+            attributes:
+                instance:
+                    title: Modo de instância única
+                    description: Ver várias transmissões em janelas de leitor diferentes.
+                    checkbox: Impedir o modo de instância única
+                close:
+                    title: Fechar o leitor
+                    description: Evita acumular janelas de leitor vazias.
+                    checkbox: Permitir que o leitor seja fechado
+        potplayer:
+            label: Daum PotPlayer
+streams:
+    quality:
+        title: Qualidade preferida
+        description: Escolhe a qualidade predefinida das transmissões.
+    qualitypresets:
+        title: Predefinições de qualidade
+        description: Define seleções de qualidade precisas por intervalo ou com nomes de qualidade explícitos.
+        notes: A segunda coluna mostra a seleção de qualidade real. As qualidades ou intervalos de qualidade da primeira coluna são excluídos dos aliases de seleção "best" e "worst". Consulta a wiki e a documentação do Streamlink antes de fazer alterações.
+        dont-exclude: Não excluir qualidades de transmissão
+    modal-close-launch:
+        title: Ocultar a janela da transmissão
+        description: Quando uma transmissão começa.
+        checkbox: Ocultar a janela depois de abrir uma transmissão com sucesso
+    modal-close-end:
+        title: Fechar a janela da transmissão
+        description: Quando uma transmissão termina.
+        checkbox: Fechar a janela de uma transmissão ativa quando esta terminar
+    channelname:
+        title: Nomes de canal personalizados
+        description: Localizações dos nomes dos canais.
+        values:
+            custom: Mostrar os nomes personalizados
+            original: Mostrar os nomes originais
+            both: Mostrar ambos
+    show-flag:
+        title: Bandeiras
+        description: Indicam o idioma do streamer.
+        checkbox: As bandeiras estão sempre visíveis
+    filter-vodcast:
+        title: Esbater os Vodcasts
+        description: Torna os Vodcasts menos visíveis, como indicador adicional.
+        checkbox: Esbater os Vodcasts
+    vodcast-regexp:
+        title: Filtro personalizado de Vodcasts
+        description: Encontrar Vodcasts/retransmissões sem etiqueta.
+        notes: Uma expressão regular compatível com JavaScript (sem distinção entre maiúsculas e minúsculas), aplicada ao título da transmissão. Para desativar o filtro, introduz um texto vazio ou uma expressão regular inválida.
+    show-info:
+        title: Barra de informações
+        description: Barra inferior dentro da pré-visualização da transmissão.
+        checkbox: A barra de informações está sempre visível
+    info:
+        title: Conteúdo da barra de informações
+        description: O que deve ser mostrado?
+        values:
+            game: Jogo que está a ser jogado
+            title: Título da transmissão
+    uptime-hours-only:
+        title: Formato do tempo em direto
+        description: Mostrar o tempo em direto em horas ou dias
+        checkbox: Ignorar os dias e somar as horas
+    click:
+        title: Comportamento ao clicar
+        description: Ações adicionais ao clicar na imagem da transmissão.
+        ctrl: CTRL + botão principal do rato
+        cmd: CMD + botão principal do rato
+        middle: Botão do meio do rato
+        values:
+            noop: Não fazer nada
+            launch: Abrir a transmissão
+            chat: Abrir o chat
+            channel: Ir para a página do canal
+            settings: Ir para as definições do canal
+chat:
+    provider:
+        title: Aplicação de chat
+        description: Escolhe a aplicação de chat.
+        notes-browser: Escolher o navegador predefinido pode resultar em janelas indesejadamente grandes.
+        file-placeholder: É obrigatório definir o caminho do executável
+        params-placeholder: Definir parâmetros adicionais
+        url:
+            default:
+                label: URL de chat predefinido
+                description: O URL de chat predefinido da aplicação (popout).
+            popout:
+                label: URL de chat popout
+                description: Usado pelo modo popout no site da Twitch.
+            embed:
+                label: URL de chat incorporado
+                description: Destinado a incorporar o chat noutros sites.
+        providers:
+            browser:
+                label: Navegador predefinido
+                attributes:
+                    url:
+                        title: URL do chat
+                        description: Que URL de chat da Twitch usar.
+            basic:
+                substitutions:
+                    url: O URL do chat do canal na Twitch.tv
+                    channel: O nome do canal
+                    user: O teu nome de utilizador (com sessão iniciada)
+                    token: O teu token de acesso (com sessão iniciada)
+            chromium:
+                label: Chromium
+                attributes:
+                    exec:
+                        title: Executável do Chromium
+                        description: Definir um caminho personalizado para o executável do Chromium.
+                    args:
+                        title: Parâmetros do Chromium
+                        description: Definir parâmetros adicionais.
+                    url:
+                        title: URL do chat
+                        description: Que URL de chat da Twitch usar.
+            chrome:
+                label: Google Chrome
+                attributes:
+                    exec:
+                        title: Executável do Google Chrome
+                        description: Definir um caminho personalizado para o executável do Google Chrome.
+                    args:
+                        title: Parâmetros do Google Chrome
+                        description: Definir parâmetros adicionais.
+                    url:
+                        title: URL do chat
+                        description: Que URL de chat da Twitch usar.
+            chatterino:
+                label: Chatterino
+                attributes:
+                    exec:
+                        title: Executável do Chatterino
+                        description: Definir um caminho personalizado para o executável do Chatterino.
+            chatty:
+                label: Chatty
+                attributes:
+                    exec:
+                        title: Executável do Java
+                        description: Definir um caminho personalizado para o executável do Java.
+                    jar:
+                        title: Ficheiro .jar do Chatty
+                        description: Definir um caminho personalizado para o chatty.jar.
+                    instance:
+                        title: Modo de instância única
+                        description: Requer pelo menos a versão 0.8.2b2.
+                        checkbox: Ativar o modo de instância única
+                    auth:
+                        title: Autenticar
+                        description: Deixar o Chatty reutilizar os dados de autenticação.
+                        checkbox: Iniciar sessão automaticamente
+                    args:
+                        title: Parâmetros personalizados do Chatty
+                        description: Definir parâmetros adicionais.
+            chatty-standalone:
+                label: Chatty (Standalone)
+                attributes:
+                    exec:
+                        title: Executável do Chatty
+                        description: Definir o caminho para o executável do Chatty.
+                    instance:
+                        title: Modo de instância única
+                        description: Requer pelo menos a versão 0.8.2b2.
+                        checkbox: Ativar o modo de instância única
+                    auth:
+                        title: Autenticar
+                        description: Deixar o Chatty reutilizar os dados de autenticação.
+                        checkbox: Iniciar sessão automaticamente
+                    args:
+                        title: Parâmetros personalizados do Chatty
+                        description: Definir parâmetros adicionais.
+            custom:
+                label: Aplicação personalizada
+                attributes:
+                    exec:
+                        title: Executável da aplicação
+                        description: Definir o caminho para o executável.
+                    args:
+                        title: Parâmetros da aplicação
+                        description: Definir os parâmetros da aplicação.
+                    url:
+                        title: URL do chat
+                        description: Que URL de chat da Twitch usar.
+    chat-open:
+        title: Abrir o chat
+        description: Ao abrir transmissões.
+        checkbox: Abrir o chat automaticamente
+        checkbox-context: Não abrir o chat ao abrir transmissões através do menu de contexto
+    twitchemotes:
+        title: Emotes da Twitch
+        description: Botão que abre o twitchemotes.com.
+        checkbox: Mostrar o botão de emotes nas janelas das transmissões
+languages:
+    filter:
+        title: Filtrar transmissões
+        description: Aplica um filtro de idioma a todas as listas de transmissões (exceto às transmissões seguidas).
+        values:
+            fade:
+                text: Esbater transmissões
+                description: Mostra todas as transmissões e esbate as que não correspondem aos idiomas selecionados.
+            filter:
+                text: Excluir transmissões
+                description: Mostra só as transmissões que correspondem aos idiomas selecionados.
+    languages:
+        title: Idiomas
+        description: Idioma do streamer ou, se não estiver definido, o idioma do canal.
+        uncheck-all: Desmarcar tudo
+hotkeys:
+    navigation:
+        title: Navegação
+        description: Atalhos gerais de navegação.
+        notes: |
+            Os atalhos estão organizados pelas ações do respetivo componente. Cada ação tem um atalho principal e um secundário, que podem ser ativados e desativados individualmente e também alterados com uma combinação de teclas personalizada. A janela da aplicação tem de estar em foco para os atalhos funcionarem.<br><br>
+            Atenção também que, por motivos técnicos, os atalhos ainda não têm em conta o esquema de teclado do sistema. Isto significa que, por agora, todos os atalhos se baseiam no esquema de teclado americano predefinido (QWERTY) e algumas teclas podem ser mostradas incorretamente em sistemas que usam outro esquema.
+        actions:
+            refresh: Atualizar o menu atual
+            historyBack: Retroceder
+            historyForward: Avançar
+            homepage: Ir para a página inicial
+            routeFeatured: Ir para o menu Canais em destaque
+            routeGames: Ir para o menu Jogos
+            routeStreams: Ir para o menu Transmissões
+            routeUserFollowedStreams: Ir para o menu Transmissões seguidas
+            routeUserFollowedChannels: Ir para o menu Canais seguidos
+            routeUserAuth: Ir para o menu Utilizador
+            routeWatching: Ir para o menu A ver
+            routeSettings: Ir para o menu Definições
+            routeAbout: Ir para o menu Acerca
+    searchbar:
+        title: Barra de pesquisa
+        description: Barra de pesquisa no topo.
+        actions:
+            focus: Focar
+    followbutton:
+        title: Botão de seguir
+        description: O botão de seguir na página de um canal ou na janela da transmissão.
+        actions:
+            default: Seguir ou deixar de seguir
+            confirm: Confirmar
+    openchatbutton:
+        title: Botão de abrir o chat
+        description: O botão do chat na página de um canal ou na janela da transmissão.
+        actions:
+            default: Abrir o chat
+    sharechannelbutton:
+        title: Botão de partilhar o canal
+        description: O botão de partilhar na página de um canal ou na janela da transmissão.
+        actions:
+            default: Copiar o URL do canal para a área de transferência
+    twitchemotesbutton:
+        title: Botão de emotes da Twitch
+        description: Botão de emotes na página de um canal ou na janela da transmissão.
+        actions:
+            default: Abrir o Twitchemotes.com
+    modaldialog:
+        title: Janela modal
+        description: Janelas de diálogo genéricas.
+        actions:
+            close: Fechar
+    modalconfirm:
+        title: Janela de confirmação
+        description: Quando uma ação tem de ser confirmada.
+        actions:
+            confirm: Confirmar
+    modalstreaming:
+        title: Janela da transmissão
+        description: Ao ver uma transmissão.
+        actions:
+            shutdown: Parar a transmissão atual
+            log: Mostrar/ocultar o registo
+notifications:
+    enabled:
+        title: Notificações
+        description: Quando os favoritos começam a transmitir.
+        checkbox: Ativar as notificações no ambiente de trabalho
+    provider:
+        title: Tipo de notificação
+        description: Escolhe o tipo de notificação
+        test:
+            button: Testar notificação
+            message: Isto é uma notificação de teste
+        providers:
+            auto:
+                name: Seleção automática
+                description: Tenta encontrar o melhor fornecedor de notificações
+                notes: Testa todos os fornecedores de notificações disponíveis por ordem decrescente
+            native:
+                name: Notificações nativas
+                description: Usa o sistema de notificações nativo do sistema
+                notes: As notificações podem ser configuradas nas preferências do sistema
+            snoretoast:
+                name: Notificações toast do Windows
+                description: Notificações nativas no Windows 8 ou superior
+                notes: \"Notificações em faixa\" têm de estar ativadas nas preferências do sistema
+            growl:
+                name: Notificações Growl
+                description: Serviço de notificações de terceiros para Windows, macOS e Linux
+                notes: Requer que o Growl esteja instalado e a correr no sistema
+            rich:
+                name: Notificações avançadas
+                description: Notificações avançadas do Chromium
+                notes: Apresentadas pela própria aplicação
+    filter:
+        title: Filtro de canais
+        description: As notificações podem ser ativadas/desativadas individualmente no menu de definições de cada canal.
+        values:
+            blacklist: Mostrar todos exceto os desativados
+            whitelist: Ignorar todos exceto os ativados
+    filter-vodcasts:
+        title: Filtrar Vodcasts
+        description: Incluir só transmissões em direto.
+        checkbox: Ignorar os Vodcasts
+    grouping:
+        title: Agrupamento
+        description: Juntar várias notificações.
+        checkbox: Mostrar só uma notificação de cada vez
+    click:
+        title: Clique na notificação
+        description: Ação preferida ao clicar.
+        values:
+            noop: Não fazer nada
+            followed: Ir para os favoritos
+            stream: Abrir a transmissão
+            stream-and-chat: Abrir a transmissão e o chat
+    click-group:
+        title: Clique no grupo
+        description: Ação preferida ao clicar num grupo.
+        values:
+            noop: Não fazer nada
+            followed: Ir para os favoritos
+            stream: Abrir todas as transmissões
+            stream-and-chat: Abrir todas as transmissões e chats
+    click-restore:
+        title: Restaurar a interface
+        description: Restaurar a partir da área de notificação ou do estado minimizado ao clicar numa notificação.
+        checkbox: Restaurar ao clicar numa notificação
+channels:
+    find: Procurar canal
+    none: Nenhum canal encontrado.
+    empty: Não há definições de canal personalizadas.

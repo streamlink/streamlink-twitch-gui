@@ -1,0 +1,99 @@
+channel-button:
+    title: "Seguir {name}"
+channel-item:
+    offline: está offline neste momento
+    followed-since:
+        title: A seguir desde
+        format: "{followed_since, date, full}"
+    no-status: Sem descrição do canal
+documentation-link:
+    title: Ler a documentação online
+drop-down-selection:
+    placeholder: Escolhe uma opção
+file-select:
+    placeholder: Deixa em branco para usar o caminho predefinido
+flag-icon:
+    channel: "O idioma do canal é {lang}"
+    broadcaster: "O idioma do streamer é {lang}"
+infinite-scroll:
+    error: Erro
+    loading: A carregar
+    fetch: Carregar mais
+main-menu:
+    browse:
+        header: Explorar
+        games: Jogos
+        streams: Transmissões
+    followed:
+        header: A seguir
+        streams: Transmissões
+        channels: Canais
+    misc:
+        header: Outros
+        settings: Definições
+        about: Acerca
+open-chat:
+    title: Abrir o chat
+quick-bar-homepage:
+    title: Definir como página inicial
+search-bar:
+    placeholder: Pesquisar
+    filter: Filtrar resultados
+    filters:
+        all: Tudo
+        games: Jogos
+        channels: Canais
+        streams: Transmissões
+    recent: Pesquisas recentes
+settings-channel-item:
+    settings: Definições
+    erase: Repor
+    confirmation: Repor as definições personalizadas?
+    confirm: Sim
+    decline: Não
+settings-hotkey:
+    empty: Nenhum atalho definido
+    edit: Personalizar este atalho
+    delete: Remover o atalho personalizado
+    discard: Descartar
+    confirm: Definir atalho personalizado
+    toggle: Ativar ou desativar este atalho
+settings-row:
+    notes: Notas
+    default: Predefinição
+    requires: Requer
+    example: Exemplo
+    variables:
+        title: Variáveis disponíveis
+        # tooltip (whitespace sensitive)
+        help: |
+            O conteúdo de cada variável vai ser escapado. Se for usada fora de texto entre aspas, todos os carateres vão ser escapados. Algumas aplicações conseguem ler carateres escapados desnecessariamente na sua lista de parâmetros e funcionam como esperado, mas outras não. Coloca sempre todas as variáveis dentro de texto entre aspas simples ou duplas.
+
+            Utilização correta:
+            -a "'{a}'" -b "'{b1}{b2}'" "-c='{c}'"
+settings-submit:
+    apply: Aplicar
+    discard: Descartar
+share-channel:
+    title: Copiar o URL do canal para a área de transferência
+stream-item:
+    details:
+        show: Mostrar os detalhes da transmissão
+        lock: Bloquear a vista de detalhes
+        unlock: Desbloquear a vista de detalhes
+    vodcast: Vodcast
+team-item:
+    created-at:
+        title: "Data de criação"
+        format: "{created_at, date, full}"
+    updated-at:
+        title: "Última alteração"
+        format: "{updated_at, date, full}"
+title-bar:
+    loggedout: Sessão não iniciada
+    # tooltip (whitespace sensitive)
+    loggedin: |
+        Sessão iniciada como {name}
+        {status}
+twitch-emotes:
+    title: Mostrar os emotes disponíveis do canal

@@ -1,0 +1,78 @@
+dialog:
+    action:
+        close: Fechar
+changelog:
+    header: "Acabaste de atualizar para a versão {version}"
+    body: Queres ver as novidades e ler o registo de alterações agora?
+    action:
+        show: Registo de alterações
+confirm:
+    header: Confirma
+    body: Queres aplicar as tuas alterações?
+    action:
+        apply: Aplicar
+        discard: Descartar
+        cancel: Cancelar
+debug:
+    header: "Versão de depuração: {version}"
+    body: |
+        Estás a usar uma versão de depuração do {name}.<br>
+        Tem cuidado com o que fazes e comunica quaisquer problemas que encontres.<br>
+        Obrigado!
+    action:
+        close: OK
+firstrun:
+    body: |
+        Obrigado por usares o {name}!<br>
+        Queres configurar a aplicação antes de começar?
+    action:
+        start: Começar agora
+        settings: Definições
+newrelease:
+    header: "Estás a usar uma versão desatualizada: {version}"
+    body: "Queres transferir a versão mais recente agora? ({version})"
+    action:
+        download: Transferir
+        ignore: Ignorar
+quit:
+    header: Tens a certeza de que queres sair?
+    body:
+        streams: Se escolheres encerrar, todas as transmissões também vão ser fechadas.
+        no-streams: Todas as transmissões foram fechadas. Queres sair agora?
+    action:
+        close: Voltar
+        shutdown: Encerrar
+        quit: Sair
+streaming:
+    header:
+        preparing: "A preparar, aguarda"
+        launching: "A abrir: {channel}"
+        watching: "A ver: {channel}"
+        ended: "Transmissão terminada: {channel}"
+        error:
+            log: "Erro: não foi possível abrir a transmissão"
+            provider: "Erro: configuração incorreta do {provider}"
+            player: "Erro: configuração incorreta do leitor"
+            version: "Erro: versão do {provider} inválida"
+            unable-to-open: "Erro: não é possível abrir a transmissão"
+            no-streams-found: "Erro: nenhuma transmissão encontrada"
+            timeout: "Erro: tempo esgotado"
+            internal: "Erro"
+    body:
+        launching: "A aguardar que o {provider} abra a transmissão..."
+        ended: "Queres reiniciar a transmissão agora?"
+        error:
+            provider: "Verifica as tuas definições e/ou (re)instala o {provider}."
+            player: "Verifica as definições do leitor."
+            version: "A versão v{version} não cumpre os requisitos mínimos (v{required})."
+            unable-to-open: "O {provider} não conseguiu abrir a transmissão."
+            no-streams-found: "O {provider} não conseguiu encontrar a transmissão."
+            timeout: "O canal {name} ficou offline ou a tua ligação à Twitch foi interrompida."
+            internal: "Erro interno"
+    action:
+        abort: Cancelar
+        continue: Continuar
+        download: Transferir
+        log: Mostrar/ocultar o registo do {provider}
+        restart: Reiniciar
+        shutdown: Fechar a transmissão

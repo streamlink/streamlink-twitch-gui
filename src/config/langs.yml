@@ -123,6 +123,10 @@ pt:
 pt-br:
     flag: br
     disabled: true
+# European Portuguese
+pt-pt:
+    flag: pt
+    disabled: true
 # Romanian
 ro:
     flag: ro

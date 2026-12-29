@@ -1,0 +1,9 @@
+hours-from-now:
+    now: "agora mesmo"
+    minutes: "{minutes} min"
+    hours:
+        simple: "{hours} h"
+        extended: "{hours} h {minutes} min"
+    days:
+        simple: "{days} d"
+        extended: "{days} d {hours} h"

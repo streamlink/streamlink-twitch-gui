@@ -1,0 +1,18 @@
+tray:
+    toggle: Mostrar/ocultar a janela
+    close: Fechar a aplicação
+macOS:
+    preferences: Preferências
+    refresh: Atualizar
+channel-page: Página do canal
+channel-settings: Definições do canal
+change-quality: Mudar a qualidade
+close-stream: Fechar a transmissão
+copy: Copiar
+copy-channel-url: Copiar o URL do canal
+copy-link-address: Copiar o endereço do link
+copy-selection: Copiar a seleção
+launch-stream: Abrir a transmissão
+open-chat: Abrir o chat
+open-in-browser: Abrir no navegador
+paste: Colar
