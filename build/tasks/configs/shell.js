@@ -93,11 +93,11 @@ module.exports = {
 				q( this, "<%= dir.resources %>/appimage/build.sh" ),
 				q( this, "<%= package.name %>" ),
 				q( this, "<%= version %>" ),
+				"x86_64",
 				q( this, "<%= appimage.linux64.image %>" ),
 				q( this, "<%= appimage.linux64.digest %>" ),
 				q( this, "<%= appimage.linux64.input %>" ),
-				q( this, "<%= appimage.linux64.output %>" ),
-				"<%= appimage.linux64.dependencies.map(d=>`'${d}'`).join(' ') %>",
+				q( this, "<%= dir.dist %>" ),
 			].join( " " );
 		}
 	},
@@ -108,34 +108,11 @@ module.exports = {
 				q( this, "<%= dir.resources %>/appimage/build.sh" ),
 				q( this, "<%= package.name %>" ),
 				q( this, "<%= version %>" ),
+				"aarch64",
 				q( this, "<%= appimage.linuxarm64.image %>" ),
 				q( this, "<%= appimage.linuxarm64.digest %>" ),
 				q( this, "<%= appimage.linuxarm64.input %>" ),
-				q( this, "<%= appimage.linuxarm64.output %>" ),
-				"<%= appimage.linuxarm64.dependencies.map(d=>`'${d}'`).join(' ') %>",
-			].join( " " );
-		}
-	},
-
-	appimage_dependencies_linux64: {
-		command() {
-			return [
-				"bash",
-				q( this, "<%= dir.resources %>/appimage/get-dependencies.sh" ),
-				q( this, "<%= appimage.linux64.image %>" ),
-				q( this, "<%= appimage.linux64.digest %>" ),
-				q( this, "<%= appimage.linux64.input %>" ),
-			].join( " " );
-		}
-	},
-	appimage_dependencies_linuxarm64: {
-		command() {
-			return [
-				"bash",
-				q( this, "<%= dir.resources %>/appimage/get-dependencies.sh" ),
-				q( this, "<%= appimage.linuxarm64.image %>" ),
-				q( this, "<%= appimage.linuxarm64.digest %>" ),
-				q( this, "<%= appimage.linuxarm64.input %>" ),
+				q( this, "<%= dir.dist %>" ),
 			].join( " " );
 		}
 	}
