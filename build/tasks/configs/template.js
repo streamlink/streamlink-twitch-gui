@@ -28,7 +28,7 @@ module.exports = {
 				dirinput   : "<%= dir.releases %>/<%= package.name %>/win64",
 				files      : "<%= grunt.config( 'template.installer_win64.getFiles' )( grunt ) %>",
 				diroutput  : "<%= dir.dist %>",
-				filename   : "<%= package.name %>-<%= version %>-win64-installer.exe",
+				filename   : "<%= package.name %>-<%= version %>-windows-x86_64-installer.exe",
 				name       : "<%= package.name %>",
 				displayname: "<%= main['display-name'] %>",
 				version    : "<%= version %>",
