@@ -1,11 +1,10 @@
+const { basename } = require( "path" );
 module.exports = function( grunt ) {
 	const hash = require( "../common/hash" );
 	const { options: distOptions } = require( "../configs/dist" );
-	const { writeFile: fsWriteFile } = require( "fs" );
+	const { writeFile, stat } = require( "fs/promises" );
 	const { resolve: r, basename } = require( "path" );
-	const { promisify } = require( "util" );
 
-	const writeFile = promisify( fsWriteFile );
 	const { hasOwnProperty } = {};
 
 	function taskChecksum() {
@@ -15,7 +14,7 @@ module.exports = function( grunt ) {
 		const checksumFile = r( dest );
 
 		const promises = targets
-			.map( target => {
+			.reduce( ( arr, target ) => {
 				if (
 					   !hasOwnProperty.call( distOptions, target )
 					|| !hasOwnProperty.call( distOptions[ target ], "checksum" )
@@ -23,18 +22,28 @@ module.exports = function( grunt ) {
 					grunt.fail.fatal( `Invalid dist task parameter: ${target}` );
 				}
 
-				return grunt.config.process( distOptions[ target ].checksum );
-			})
+				const res = grunt.config.process( distOptions[ target ].checksum );
+				if ( Array.isArray( res ) ) {
+					arr.push( ...res );
+				} else {
+					arr.push( res );
+				}
+
+				return arr;
+			}, [] )
 			.sort()
-			.map( file => hash( file, algorithm, encoding )
+			.map( file => stat( file )
+				.then( () => hash( file, algorithm, encoding ) )
 				.then( hash => ({
 					file: basename( file ),
 					hash
 				}) )
+				.catch( () => false )
 			);
 
 		Promise.all( promises )
 			.then( list => list
+				.filter( Boolean )
 				.map( item => `${item.hash}  ${item.file}` )
 				.join( "\n" )
 			)
