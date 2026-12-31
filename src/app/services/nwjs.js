@@ -98,7 +98,7 @@ export default Service.extend( /** @class NwjsService */ {
 		if ( !fromTray && hasTray && closetotray ) {
 			setShowInTaskbar( false );
 			setVisibility( false );
-		} else if ( this.streaming.hasStreams ) {
+		} else if ( this.streaming.hasStreams && !this.modal.hasModal( "quit" ) ) {
 			setVisibility( true );
 			setFocused( true );
 			this.modal.openModal( "quit", modalCloseContext );

@@ -43,6 +43,7 @@ module( "services/nwjs", function( hooks ) {
 		});
 
 		this.openModalSpy = sinon.spy();
+		this.hasModalStub = sinon.stub();
 
 		this.guiSettings = {
 			integration: ATTR_GUI_INTEGRATION_BOTH,
@@ -51,7 +52,8 @@ module( "services/nwjs", function( hooks ) {
 		};
 
 		this.owner.register( "service:modal", Service.extend({
-			openModal: this.openModalSpy
+			openModal: this.openModalSpy,
+			hasModal: this.hasModalStub
 		}) );
 
 		this.owner.register( "service:settings", Service.extend({
@@ -167,12 +169,15 @@ module( "services/nwjs", function( hooks ) {
 
 
 	test( "Close", function( assert ) {
+		this.hasModalStub.returns( false );
+
 		/** @this {TestContextServicesNwjs} */
 		/** @type {NwjsService} */
 		const NwjsService = this.owner.lookup( "service:nwjs" );
 
 		NwjsService.close();
 		assert.notOk( this.openModalSpy.called, "Doesn't open quit modal" );
+		assert.notOk( this.hasModalStub.called, "Doesn't check quit modal" );
 		assert.notOk( this.setFocusedSpy.called, "Doesn't change focus" );
 		assert.notOk( this.setVisibilitySpy.called, "Doesn't change visibility" );
 		assert.notOk( this.setShowInTaskbarSpy.called, "Doesn't change taskbar state" );
@@ -184,6 +189,7 @@ module( "services/nwjs", function( hooks ) {
 		assert.ok( this.setFocusedSpy.calledOnceWithExactly( true ), "Focuses window" );
 		assert.ok( this.setVisibilitySpy.calledOnceWithExactly( true ), "Shows window" );
 		assert.notOk( this.setShowInTaskbarSpy.called, "Doesn't change taskbar state" );
+		assert.ok( this.hasModalStub.calledOnceWith( "quit" ), "Checks quit modal" );
 		assert.ok( this.openModalSpy.calledOnceWith( "quit", {} ), "Opens quit modal" );
 		assert.notOk( this.quitSpy.called, "Doesn't call quit" );
 
@@ -198,6 +204,17 @@ module( "services/nwjs", function( hooks ) {
 
 		this.setFocusedSpy.resetHistory();
 		this.setVisibilitySpy.resetHistory();
+		this.hasModalStub.resetHistory();
+		this.openModalSpy.resetHistory();
+
+		this.hasModalStub.returns( true );
+		NwjsService.close();
+		assert.ok( this.hasModalStub.calledOnceWith( "quit" ), "Checks quit modal" );
+		assert.notOk( this.openModalSpy.called );
+		assert.notOk( this.setFocusedSpy.called, "Doesn't change focus" );
+		assert.notOk( this.setVisibilitySpy.called, "Doesn't change visibility" );
+		assert.notOk( this.setShowInTaskbarSpy.called, "Doesn't change taskbar state" );
+		assert.ok( this.quitSpy.calledOnce, "Calls quit" );
 	});
 
 
