@@ -701,34 +701,34 @@
     "@nodelib/fs.scandir" "2.1.5"
     fastq "^1.6.0"
 
-"@nwutils/builder@^0.4.1":
-  version "0.4.2"
-  resolved "https://registry.yarnpkg.com/@nwutils/builder/-/builder-0.4.2.tgz#f749d12d297858ec2f449332fb5c01ef191ec26a"
-  integrity sha512-RdDswUrmRP082ynGDC/LkqhpD6QLmRiU0lDL6zP80eJPrG/R/S5jTC56vacoKMfsGB/Gs0H3+/OEyN5ZrIdUsA==
+"@nwutils/builder@^0.4.3":
+  version "0.4.3"
+  resolved "https://registry.yarnpkg.com/@nwutils/builder/-/builder-0.4.3.tgz#6fe69d00f6f1fa61ae65909da768fa338c6bc9fa"
+  integrity sha512-fpUjW1nWXg5UfkCIqEYVU52NPGtoPLRW9U9Zmlh9GM8awOYAcejqHFoBE/3A0NkIowum1IHWbt1fqRDy5PL0Bg==
   dependencies:
-    glob "^15.0.3"
+    glob "^15.0.9"
     pe-library "^2.0.3"
-    plist "^5.1.3"
+    plist "^5.2.2"
     resedit "^3.1.1"
     semver "^7.8.5"
-    tar "^8.1.8"
+    tar "^8.1.10"
     zip-stream "^7.0.5"
 
-"@nwutils/getter@^0.3.4":
-  version "0.3.4"
-  resolved "https://registry.yarnpkg.com/@nwutils/getter/-/getter-0.3.4.tgz#756a7ff7db2ef1c836c654ccbd6edecbff336dff"
-  integrity sha512-ShY+bB0nU6YQffWt2DYPTe28zB3siMVnd7/TjgvVbvzBQ539xeoxRVMhBwVzjbEE29FZGP29WXFqftl1KWW78Q==
+"@nwutils/getter@^0.3.5":
+  version "0.3.5"
+  resolved "https://registry.yarnpkg.com/@nwutils/getter/-/getter-0.3.5.tgz#399aba84482c32bbe2e3ab75ba18707828a5c459"
+  integrity sha512-LrztQ6KJ6lBFx63cd9rtzdwwW41autXWG/5IqpD6/88F+pnjYBEEGiNiP7uHdjZe14oWcRAsnqbfMdQoxLZhog==
   dependencies:
     semver "^7.8.5"
-    tar "^8.0.5"
+    tar "^8.1.10"
     yauzl-promise "^4.0.0"
 
-"@nwutils/packager@^0.11.0":
-  version "0.11.0"
-  resolved "https://registry.yarnpkg.com/@nwutils/packager/-/packager-0.11.0.tgz#b30de60ae6893d2b8fd7543d81775eeae9971b18"
-  integrity sha512-SFiumxMZdBdAQi5l2+mWoUC2TDk7rDcSauHpuoJtpYXea8lXieXOXJe34Su68BcwF/CSnjWVRHdYpa+vgMR1+w==
+"@nwutils/packager@^0.11.1":
+  version "0.11.1"
+  resolved "https://registry.yarnpkg.com/@nwutils/packager/-/packager-0.11.1.tgz#44b9d9bb1139c1385659b72fbd7cc6ecf29abd37"
+  integrity sha512-Urd77pyDLIy8x6IBKdcX2enZmdjIkcnm4AfiCEhXg7fVBZfPSKeRE/ivO8s1Gn7avvUPCX3Edgb9jwuUyRsqPQ==
   dependencies:
-    tar "^8.0.5"
+    tar "^8.1.10"
 
 "@nwutils/runner@^0.2.8":
   version "0.2.8"
@@ -2923,22 +2923,13 @@ glob@7.1.4:
     once "^1.3.0"
     path-is-absolute "^1.0.0"
 
-glob@^14.0.7:
-  version "14.0.9"
-  resolved "https://registry.yarnpkg.com/glob/-/glob-14.0.9.tgz#be87ef7a3dbf685daa142223d1df18bfb8587566"
-  integrity sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw==
+glob@^15.0.9:
+  version "15.0.20"
+  resolved "https://registry.yarnpkg.com/glob/-/glob-15.0.20.tgz#68842274a99799a67956f1e5263f2b2a6a7f5ce6"
+  integrity sha512-zbhDoU5polLwHCs+HMtGxj9JmcOtIu/hZu1nJ2l5HPpG/63m5/RN+hxbbrkQ482YYTgcOLiU0XL8tTuHACVrzQ==
   dependencies:
-    minimatch "^11.0.8"
-    minipass "^7.1.3"
-    path-scurry "^3.0.0"
-
-glob@^15.0.3:
-  version "15.0.9"
-  resolved "https://registry.yarnpkg.com/glob/-/glob-15.0.9.tgz#8439e2e6e8cb6992dc89b3fea1793e12a9dd0757"
-  integrity sha512-EhPyXcDQZ2vj4bNPJp4+W69z70+i0WgA5CwgQhvGfJ7liP7r2hFHBC3n9W6eS/dxWqOgvWLHDw26W/PO7LVsAA==
-  dependencies:
-    minimatch "^11.0.19"
-    path-scurry "^4.1.4"
+    minimatch "^11.0.31"
+    path-scurry "^4.1.8"
 
 glob@^7.1.3, glob@^7.1.4, glob@~7.1.6:
   version "7.1.6"
@@ -3832,11 +3823,6 @@ lower-case@^2.0.2:
   dependencies:
     tslib "^2.0.3"
 
-lru-cache@^11.0.0:
-  version "11.6.3"
-  resolved "https://registry.yarnpkg.com/lru-cache/-/lru-cache-11.6.3.tgz#1822b4e6c0bd357b120d3a0f5921aad66a1723b6"
-  integrity sha512-bRx0MIfLd1NVOLmgnbTRw81pAj6UkXquFg2M3n6e2f8Bsw2C3Woh0gNMIgYdeZ8pbiPCEGAMBC1iy1FOjVLosg==
-
 make-dir@^2.1.0:
   version "2.1.0"
   resolved "https://registry.yarnpkg.com/make-dir/-/make-dir-2.1.0.tgz#5f0310e18b8be898cc07009295a30ae41e91e6f5"
@@ -3916,7 +3902,7 @@ mini-css-extract-plugin@2.7.3:
   dependencies:
     schema-utils "^4.0.0"
 
-minimatch@^11.0.19, minimatch@^11.0.8:
+minimatch@^11.0.31:
   version "11.0.31"
   resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.31.tgz#0ed6471cfdd89d4ea5cf999582a5f8fc65d6ca76"
   integrity sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==
@@ -3940,11 +3926,6 @@ minimist@^1.2.8:
   version "1.2.8"
   resolved "https://registry.yarnpkg.com/minimist/-/minimist-1.2.8.tgz#c1a464e7693302e082a075cee0c057741ac4772c"
   integrity sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==
-
-minipass@^7.1.2, minipass@^7.1.3:
-  version "7.1.3"
-  resolved "https://registry.yarnpkg.com/minipass/-/minipass-7.1.3.tgz#79389b4eb1bb2d003a9bba87d492f2bd37bdc65b"
-  integrity sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==
 
 mkdirp@^0.5.1:
   version "0.5.5"
@@ -4084,17 +4065,17 @@ number-is-nan@^1.0.0:
   resolved "https://registry.yarnpkg.com/number-is-nan/-/number-is-nan-1.0.1.tgz#097b602b53422a522c1afb8790318336941a011d"
   integrity sha1-CXtgK1NCKlIsGvuHkDGDNpQaAR0=
 
-nw-builder@4.28.0:
-  version "4.28.0"
-  resolved "https://registry.yarnpkg.com/nw-builder/-/nw-builder-4.28.0.tgz#87f84652399074607ad87ca091709b996adece92"
-  integrity sha512-3FPdM3U+mzqrxK985OQDuOsSU5ii279xJRC2TX0ijlk0wsz/+Vs1xKDICaRBMmj9RLlE7w5/sPXzrbVCf2AWRA==
+nw-builder@4.28.2:
+  version "4.28.2"
+  resolved "https://registry.yarnpkg.com/nw-builder/-/nw-builder-4.28.2.tgz#91d47ded53879420940b56c28823a966f959db35"
+  integrity sha512-KKkEWW15isX9v9t09YxW5o3L8uvxOXAaPCFNlyKdHToO2ZWG5S3aY6PZcWxVDczCoCr9/f+omFnK4/CnPgWWZg==
   dependencies:
-    "@nwutils/builder" "^0.4.1"
-    "@nwutils/getter" "^0.3.4"
-    "@nwutils/packager" "^0.11.0"
+    "@nwutils/builder" "^0.4.3"
+    "@nwutils/getter" "^0.3.5"
+    "@nwutils/packager" "^0.11.1"
     "@nwutils/runner" "^0.2.8"
     commander "^15.0.0"
-    glob "^14.0.7"
+    glob "^15.0.9"
 
 object-keys@^1.1.1:
   version "1.1.1"
@@ -4299,18 +4280,10 @@ path-root@^0.1.1:
   dependencies:
     path-root-regex "^0.1.0"
 
-path-scurry@^3.0.0:
-  version "3.0.3"
-  resolved "https://registry.yarnpkg.com/path-scurry/-/path-scurry-3.0.3.tgz#c62767ea4ee5ed008105041b93586d4df7f288b6"
-  integrity sha512-Ie3c3F+7WJOUCr0r8V8uEunY5Sj4PGFDoBZvFw7JmHJs/+H5GZK+GsIM8tHMcZy7c27Zj+U1NOcVzqlC7tBJpg==
-  dependencies:
-    lru-cache "^11.0.0"
-    minipass "^7.1.2"
-
-path-scurry@^4.1.4:
-  version "4.1.4"
-  resolved "https://registry.yarnpkg.com/path-scurry/-/path-scurry-4.1.4.tgz#9430c6be48c1d42267e320d69ada04a640e206fd"
-  integrity sha512-BbWFe6YCp4XxBVXBsoZwkQWr+hvVJnfVQNIQ8uE1OqLklAdM2WMRtY4qrMQZHyLT7bQPrkoA4HZB7grXy9vCRw==
+path-scurry@^4.1.8:
+  version "4.1.8"
+  resolved "https://registry.yarnpkg.com/path-scurry/-/path-scurry-4.1.8.tgz#d8f4b39a092bc8dbd3000c635a2fbb56bbf20464"
+  integrity sha512-Mv6fY5Eyc8PaF4BzBYbAWaTzpcF8nEzFF9O6hRVuiPI7TdJg5HYVtqgkilP8HbGAHpfHzI5jtlaB8GDKFMAr3Q==
 
 path-to-regexp@^8.1.0:
   version "8.1.0"
@@ -4356,7 +4329,7 @@ pkg-up@^3.1.0:
   dependencies:
     find-up "^3.0.0"
 
-plist@^5.1.3:
+plist@^5.2.2:
   version "5.2.2"
   resolved "https://registry.yarnpkg.com/plist/-/plist-5.2.2.tgz#d30eff7eab209e8a37fee3280b2d0b05211aea54"
   integrity sha512-RbXXDtOw7DlOUi2yDP0b9TBF67AV1LHDp6uR6hCLxJ08WI4TKCt7PqcFNKtOWNG9t3la1CEZ6cn0GMcnYXFBaA==
@@ -5007,10 +4980,10 @@ tapable@^2.0.0, tapable@^2.3.0:
   resolved "https://registry.yarnpkg.com/tapable/-/tapable-2.3.0.tgz#7e3ea6d5ca31ba8e078b560f0d83ce9a14aa8be6"
   integrity sha512-g9ljZiwki/LfxmQADO3dEY1CbpmXT5Hm2fJ+QaGKwSXUylMybePR7/67YW7jOrrvjEgL1Fmz5kzyAjWVWLlucg==
 
-tar@^8.0.5, tar@^8.1.8:
-  version "8.1.12"
-  resolved "https://registry.yarnpkg.com/tar/-/tar-8.1.12.tgz#1f7eeefc430a9ce82f51f59ff294d10bd0dfa08e"
-  integrity sha512-4XjYPYgLAbjmPxcXv/3CNUO3aNJ17yVhYGbGLlI7ZUnT9BU8Jy24Vs1+6IhLzx3DGPdTom1SNkuvvXblX4CH2w==
+tar@^8.1.10:
+  version "8.2.3"
+  resolved "https://registry.yarnpkg.com/tar/-/tar-8.2.3.tgz#54d6fde0312d65bab87a56acc68620af89559e4d"
+  integrity sha512-we+Kl9CewW7UKfWyucbG0RaTM19pAroyV7nb1+/nW39rv04rj3Re08IAdsSACxGDbQLWbwTDuToWT0nWVJHBeQ==
 
 terser-webpack-plugin@^5.3.16:
   version "5.3.17"
