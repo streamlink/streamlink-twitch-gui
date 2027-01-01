@@ -48,6 +48,7 @@ streaming:
         preparing: "Preparazione, per favore aspetta"
         launching: "Lanciando: {channel}"
         watching: "Guardando: {channel}"
+        advertisement: "Pubblicità: {channel} ({seconds})"
         ended: "Stream concluso: {channel}"
         error:
             log: "Errore: impossibile avviare lo stream"

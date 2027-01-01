@@ -38,9 +38,15 @@
 				{{modal-log class="launching" log=modalContext.log}}
 			{{else if modalContext.isWatching}}
 				{{#modal-header}}
-					{{#link-to "channel" modalContext.user.id}}
-						{{t "modal.streaming.header.watching" channel=modalContext.user.detailedName}}
-					{{/link-to}}
+					{{#stream-ad-countdown deadline=adEnd as |seconds|}}
+						{{#link-to "channel" modalContext.user.id}}
+							{{#if seconds}}
+								{{t "modal.streaming.header.advertisement" channel=modalContext.user.detailedName seconds=seconds}}
+							{{else}}
+								{{t "modal.streaming.header.watching" channel=modalContext.user.detailedName}}
+							{{/if}}
+						{{/link-to}}
+					{{/stream-ad-countdown}}
 				{{/modal-header}}
 				{{#modal-body}}
 					{{#if modalContext.stream.game_name}}

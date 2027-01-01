@@ -48,6 +48,7 @@ streaming:
         preparing: "Идет подготовка, пожалуйста, ожидайте"
         launching: "Подключение: {channel}"
         watching: "Просмотр: {channel}"
+        advertisement: "Реклама: {channel} ({seconds})"
         ended: "Стрим прерван/закончен: {channel}"
         error:
             log: "Ошибка: не удалось запустить"

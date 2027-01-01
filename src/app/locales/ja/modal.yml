@@ -48,6 +48,7 @@ streaming:
         preparing: "準備中です、しばらくお待ち下さい"
         launching: "起動中：{channel}"
         watching: "視聴中：{channel}"
+        advertisement: "広告中：{channel} ({seconds})"
         ended: "ライブ終了：{channel}"
         error:
             log: "エラー：ライブを起動出来ませんでした"

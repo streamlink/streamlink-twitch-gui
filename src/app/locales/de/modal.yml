@@ -48,6 +48,7 @@ streaming:
         preparing: "Bereite vor, bitte warten"
         launching: "Starte: {channel}"
         watching: "Du schaust: {channel}"
+        advertisement: "Werbung: {channel} ({seconds})"
         ended: "Stream beendet: {channel}"
         error:
             log: "Fehler: Konnte Stream nicht starten"

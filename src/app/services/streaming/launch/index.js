@@ -36,7 +36,8 @@ export default async function( stream, provider, player, onSuccess ) {
 					isLaunching: true,
 					error: null,
 					warning: false,
-					log: []
+					log: [],
+					adEnd: null
 				});
 
 				const spawnQuality = get( stream, "quality" );
@@ -58,6 +59,7 @@ export default async function( stream, provider, player, onSuccess ) {
 			function onExit( spawnQuality, code, signal ) {
 				// clear up some memory
 				stream.spawn = child = null;
+				set( stream, "adEnd", null );
 
 				// quality has been changed
 				const currentQuality = get( stream, "quality" );
@@ -117,6 +119,7 @@ export default async function( stream, provider, player, onSuccess ) {
 
 	} finally {
 		stream.spawn = null;
+		set( stream, "adEnd", null );
 
 		// make sure to always kill the child process
 		try {

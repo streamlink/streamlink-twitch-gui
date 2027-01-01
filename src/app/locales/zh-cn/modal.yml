@@ -48,6 +48,7 @@ streaming:
         preparing: "准备中，请稍候"
         launching: "启动中：{channel}"
         watching: "观看中：{channel}"
+        advertisement: "广告中：{channel} ({seconds})"
         ended: "直播已结束：{channel}"
         error:
             log: "错误：无法启动直播"

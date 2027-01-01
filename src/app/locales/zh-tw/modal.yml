@@ -48,6 +48,7 @@ streaming:
         preparing: "準備中，請稍候"
         launching: "讀取中: {channel}"
         watching: "收看中: {channel}"
+        advertisement: "廣告中: {channel} ({seconds})"
         ended: "實況已結束: {channel}"
         error:
             log: "錯誤: 無法讀取實況"

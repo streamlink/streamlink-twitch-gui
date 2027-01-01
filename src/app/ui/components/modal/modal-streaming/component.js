@@ -50,6 +50,7 @@ export default ModalDialogComponent.extend( /** @class ModalStreamingComponent *
 	modalContext: null,
 
 	error: readOnly( "modalContext.error" ),
+	adEnd: readOnly( "modalContext.adEnd" ),
 
 	isLogError: computedError( LogError ),
 	isProviderError: computedError( ProviderError ),

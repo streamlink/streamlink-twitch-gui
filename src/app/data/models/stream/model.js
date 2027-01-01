@@ -19,6 +19,8 @@ const STATUS_LAUNCHING = 2;
 const STATUS_WATCHING = 3;
 const STATUS_COMPLETED = 4;
 
+const reAdvertisementBreak = /^Detected advertisement break of (\d+) seconds?$/;
+
 
 const qualitiesById = qualities.reduce( ( presets, preset ) => {
 	presets[ preset.id ] = preset;
@@ -105,6 +107,9 @@ export default Model.extend( /** @class Stream */ {
 	log: null,
 	showLog: false,
 
+	/** @property {Date?} adEnd */
+	adEnd: null,
+
 	session: alias( "auth.session" ),
 
 
@@ -140,6 +145,13 @@ export default Model.extend( /** @class Stream */ {
 
 	pushLog( type, line ) {
 		get( this, "log" ).pushObject({ type, line });
+
+		if ( type === "stdOut" ) {
+			const match = line.match( reAdvertisementBreak );
+			if ( match ) {
+				set( this, "adEnd", new Date( Date.now() + Number( match[ 1 ] ) * 1000 ) );
+			}
+		}
 	},
 
 
