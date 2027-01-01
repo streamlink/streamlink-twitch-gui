@@ -1,3 +1,9 @@
+stream:
+    advertisement: |
+        Coupure pub de {seconds, plural,
+            one {# seconde}
+            other {# secondes}
+        }
 twitch:
     stream:
         started-at:

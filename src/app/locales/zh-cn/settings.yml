@@ -496,7 +496,7 @@ hotkeys:
 notifications:
     enabled:
         title: 通知
-        description: 当关注的频道开始直播时通知。
+        description: 关注的频道开播或检测到广告时段时通知。
         checkbox: 启用桌面通知
     provider:
         title: 通知类型
@@ -559,6 +559,10 @@ notifications:
         title: 还原界面
         description: 点击通知时从托盘或最小化还原。
         checkbox: 点击通知时还原界面
+    advertisements:
+        title: 广告时段通知
+        description: 检测到广告时段时通知；播放可能短暂暂停。
+        checkbox: 检测到广告时段时通知
 channels:
     find: 寻找频道
     none: 没有找到频道。

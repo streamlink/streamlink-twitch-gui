@@ -1,3 +1,9 @@
+stream:
+    advertisement: |
+        Pausa publicitaria de {seconds, plural,
+            one {un segundo}
+            other {# segundos}
+        }
 twitch:
     stream:
         started-at:

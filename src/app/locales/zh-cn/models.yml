@@ -1,3 +1,5 @@
+stream:
+    advertisement: "广告时段（{seconds} 秒）"
 twitch:
     stream:
         started-at:

@@ -17,6 +17,7 @@ export default Fragment.extend({
 	click: attr( "number", { defaultValue: 1 } ),
 	click_group: attr( "number", { defaultValue: 1 } ),
 	click_restore: attr( "boolean", { defaultValue: true } ),
+	advertisements: attr( "boolean", { defaultValue: true } ),
 	badgelabel: attr( "boolean", { defaultValue: true } )
 
 }).reopenClass({

@@ -505,7 +505,7 @@ hotkeys:
 notifications:
     enabled:
         title: Notificações
-        description: Quando as transmissões favoritas iniciam
+        description: Quando canais favoritos começam a transmitir ou pausas para anúncios são detectadas.
         checkbox: Ativar notificações na área de trabalho
     provider:
         title: Tipo de notificações
@@ -568,6 +568,10 @@ notifications:
         title: Restaurar interface (GUI)
         description: Restaurar a partir da área de notificação ou da janela minimizada quando houver a ação do clique de notificação.
         checkbox: Restaurar quando clicar na notificação
+    advertisements:
+        title: Avisos de pausas para anúncios
+        description: Notifica ao detectar uma pausa para anúncios; a reprodução pode pausar.
+        checkbox: Notificar ao detectar pausa para anúncios
 channels:
     find: Encontrar canal
     none: Nenhum canal encontrado.

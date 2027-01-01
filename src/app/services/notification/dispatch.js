@@ -49,7 +49,7 @@ export default Mixin.create( Evented, {
 			} else if ( length > 0 ) {
 				await Promise.all( streams.map( async stream => {
 					// download channel icon first and save it into a local temp dir...
-					const icon = await iconDownload( stream.user.content );
+					const icon = await this.downloadChannelIcon( stream );
 					// show notification
 					const data = this._getNotificationDataSingle( stream, icon );
 					await this._showNotification( data );
@@ -171,5 +171,30 @@ export default Mixin.create( Evented, {
 		// don't await the notification promise here
 		showNotification( provider, data, false )
 			.catch( () => {} );
+	},
+
+	/**
+	 * @param {TwitchStream} stream
+	 * @returns {Promise<string>}
+	 */
+	async downloadChannelIcon( stream ) {
+		return await iconDownload( stream.user.content );
+	},
+
+	/**
+	 * @property {string} title
+	 * @property {(string|NotificationDataMessageList[])} message
+	 * @property {string} icon
+	 * @returns {Promise}
+	 */
+	async showNotification( title, message, icon ) {
+		const data = new NotificationData({
+			title,
+			message,
+			icon,
+			click: () => {},
+			settings: null
+		});
+		return await this._showNotification( data );
 	}
 });

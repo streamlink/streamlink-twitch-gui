@@ -1,3 +1,11 @@
+stream:
+    advertisement: |
+        Рекламная пауза на {seconds, plural,
+            one {# секунду}
+            few {# секунды}
+            many {# секунд}
+            other {# секунды}
+        }
 twitch:
     stream:
         started-at:

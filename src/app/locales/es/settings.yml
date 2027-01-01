@@ -498,7 +498,7 @@ hotkeys:
 notifications:
     enabled:
         title: Notificaciones
-        description: Cuando los favoritos comienzan a hacer stream.
+        description: Cuando los favoritos empiezan a transmitir o se detectan pausas publicitarias.
         checkbox: Habilitar notificaciones de escritorio
     provider:
         title: Tipo de notificación
@@ -561,6 +561,10 @@ notifications:
         title: Restablecer interfaz
         description: Restaurar desde la bandeja o el estado minimizado al realizar una acción de click de notificación.
         checkbox: Restaurar al hacer click en una notificación
+    advertisements:
+        title: Avisos de pausas publicitarias
+        description: Avisar al detectar una pausa publicitaria; la reproducción puede pausarse.
+        checkbox: Avisar al detectar pausas publicitarias
 channels:
     find: Encontrar canal
     none: No se encontraron canales.

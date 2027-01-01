@@ -518,7 +518,7 @@ hotkeys:
 notifications:
     enabled:
         title: 桌面通知
-        description: 當追隨的實況開始時通知
+        description: 追隨的實況開播或偵測到廣告時段時通知
         checkbox: 啟用桌面通知
     provider:
         title: 通知類型
@@ -581,6 +581,10 @@ notifications:
         title: 還原介面
         description: 點擊通知時從通知區域圖示或最小化還原至一般視窗
         checkbox: 點擊通知時還原介面
+    advertisements:
+        title: 廣告時段通知
+        description: 偵測到廣告時段時通知；播放可能短暫暫停。
+        checkbox: 偵測到廣告時段時通知
 channels:
     find: 搜尋頻道
     none: 找無頻道

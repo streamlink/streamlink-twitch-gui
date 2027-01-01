@@ -1,3 +1,9 @@
+stream:
+    advertisement: |
+        Ad break for {seconds, plural,
+            one {one second}
+            other {# seconds}
+        }
 twitch:
     stream:
         started-at:

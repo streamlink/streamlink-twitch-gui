@@ -518,7 +518,7 @@ hotkeys:
 notifications:
     enabled:
         title: Desktop-Benachrichtigungen
-        description: Wenn gefolgte Kanäle anfangen zu streamen.
+        description: Wenn gefolgte Kanäle live gehen oder Werbepausen erkannt werden.
         checkbox: Desktop-Benachrichtigungen aktivieren
     provider:
         title: Benachrichtigungsdienst
@@ -581,6 +581,10 @@ notifications:
         title: GUI wiederherstellen
         description: Wiederherstellen aus dem Infobereich oder minimierten Zustand beim Anklicken einer Benachrichtigung.
         checkbox: Wiederherstellen beim Anklicken einer Benachrichtigung
+    advertisements:
+        title: Werbepausen-Hinweise
+        description: Bei Werbepausen benachrichtigen; die Wiedergabe kann kurz pausieren.
+        checkbox: Bei Werbepausen benachrichtigen
 channels:
     find: Kanal finden
     none: Keine Kanäle gefunden.

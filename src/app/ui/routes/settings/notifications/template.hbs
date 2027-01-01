@@ -138,4 +138,16 @@
 		disabled=(bool-not model.notification.enabled)
 	}}
 {{/settings-row}}
+
+{{#settings-row
+	(t "settings.notifications.advertisements.title")
+	(t "settings.notifications.advertisements.description")
+	icon="fa-money"
+}}
+	{{check-box
+		(t "settings.notifications.advertisements.checkbox")
+		checked=model.notification.advertisements
+		disabled=(bool-not model.notification.enabled)
+	}}
+{{/settings-row}}
 </fieldset>

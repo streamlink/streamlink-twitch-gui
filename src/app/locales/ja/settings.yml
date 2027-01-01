@@ -513,7 +513,7 @@ hotkeys:
 notifications:
     enabled:
         title: 通知
-        description: フォロー中のチャンネルがライブ配信を開始したときに通知する。
+        description: フォロー中のチャンネルの配信開始時や広告ブレイク検出時に通知。
         checkbox: デスクトップ通知を有効にする
     provider:
         title: 通知タイプ
@@ -576,6 +576,10 @@ notifications:
         title: インターフェース復元
         description: 通知をクリックしたときにトレイまたは最小化から復元します。
         checkbox: 通知クリック時に画面を復元
+    advertisements:
+        title: 広告ブレイク通知
+        description: 広告ブレイク検出時に通知。再生は一時停止することがあります。
+        checkbox: 広告ブレイク検出時に通知する
 channels:
     find: チャンネルを探す
     none: チャンネルが見つかりません。

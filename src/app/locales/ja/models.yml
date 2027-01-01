@@ -1,3 +1,5 @@
+stream:
+    advertisement: "広告ブレイク（{seconds}秒）"
 twitch:
     stream:
         started-at:

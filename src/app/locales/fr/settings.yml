@@ -500,7 +500,7 @@ hotkeys:
 notifications:
     enabled:
         title: Notifications
-        description: Quand les favoris commencent à streamer.
+        description: Quand les chaînes favorites passent en direct ou qu’une coupure pub est détectée.
         checkbox: Activer les notification sur le bureau
     provider:
         title: Type de notification
@@ -563,6 +563,10 @@ notifications:
         title: Restaurer l'interface
         description: Restaurer depuis la barre des tâches lors du clic sur une notification.
         checkbox: Restaurer lors du clic sur une notification
+    advertisements:
+        title: Alertes de coupure pub
+        description: Alerter lors d'une coupure pub ; la lecture peut être brièvement interrompue.
+        checkbox: M'avertir lors d'une coupure pub
 channels:
     find: Trouver des chaînes
     none: Aucun chaîne trouvée.

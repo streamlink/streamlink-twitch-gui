@@ -75,6 +75,10 @@ export {
 export default Model.extend( /** @class Stream */ {
 	/** @type {AuthService} */
 	auth: service(),
+	/** @type {IntlService} */
+	intl: service(),
+	/** @type {NotificationService} */
+	notification: service(),
 	/** @type {SettingsService} */
 	settings: service(),
 	/** @type {StreamingService} */
@@ -149,11 +153,31 @@ export default Model.extend( /** @class Stream */ {
 		if ( type === "stdOut" ) {
 			const match = line.match( reAdvertisementBreak );
 			if ( match ) {
-				set( this, "adEnd", new Date( Date.now() + Number( match[ 1 ] ) * 1000 ) );
+				const seconds = Number( match[ 1 ] );
+				set( this, "adEnd", new Date( Date.now() + seconds * 1000 ) );
+				// don't await promise
+				this.dispatchAdBreakNotification( seconds );
 			}
 		}
 	},
 
+	async dispatchAdBreakNotification( seconds ) {
+		if (
+			   !this.notification.enabled
+			|| !this.settings.content.notification.advertisements
+			|| !this.isWatching
+		) {
+			return;
+		}
+		try {
+			const icon = await this.notification.downloadChannelIcon( this.stream );
+			await this.notification.showNotification(
+				get( this.stream, "user.display_name" ),
+				this.intl.t( "models.stream.advertisement", { seconds } ),
+				icon
+			);
+		} catch {}
+	},
 
 	qualityObserver: observer( "quality", function() {
 		// the StreamingService knows that it has to spawn a new child process

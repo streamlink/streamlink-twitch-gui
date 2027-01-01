@@ -518,7 +518,7 @@ hotkeys:
 notifications:
     enabled:
         title: Notifications
-        description: When favorites start streaming.
+        description: When favorites start streaming or ad breaks are detected.
         checkbox: Enable desktop notifications
     provider:
         title: Notification type
@@ -581,6 +581,10 @@ notifications:
         title: Restore GUI
         description: Restore from tray or minimized state when performing a notification click action.
         checkbox: Restore when clicking a notification
+    advertisements:
+        title: Ad break notifications
+        description: Show a notification when an ad break is detected and the playback pauses temporarily.
+        checkbox: Notify when an ad break is detected
 channels:
     find: Find channel
     none: No channels found.

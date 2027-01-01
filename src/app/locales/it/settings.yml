@@ -498,7 +498,7 @@ hotkeys:
 notifications:
     enabled:
         title: Notifiche
-        description: Quando i preferiti iniziano lo streaming.
+        description: Quando i canali preferiti vanno in diretta o vengono rilevate pause pubblicitarie.
         checkbox: Abilita le notifiche del desktop
     provider:
         title: Tipo di notifica
@@ -561,6 +561,10 @@ notifications:
         title: Ripristina interfaccia
         description: Ripristina dal vassoio o dallo stato ridotto a icona durante l'esecuzione di un'azione di clic di notifica.
         checkbox: Ripristina quando si clicca una notifica
+    advertisements:
+        title: Avvisi sulle pause pubblicitarie
+        description: Avvisa quando rileva una pausa pubblicitaria; la riproduzione può interrompersi.
+        checkbox: Avvisa per le pause pubblicitarie
 channels:
     find: Trova canale
     none: Nessun canale trovato.
